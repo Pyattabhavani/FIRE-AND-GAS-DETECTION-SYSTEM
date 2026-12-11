@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "author": "Bhavani",
+  "editor": "wokwi",
+
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+
+    {
+      "type": "wokwi-ds18b20",
+      "id": "temp",
+      "top": -120,
+      "left": 250,
+      "attrs": {}
+    },
+
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "gas",
+      "top": 100,
+      "left": 260,
+      "attrs": {}
+    },
+
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": 250,
+      "left": 250,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+
+    {
+      "type": "wokwi-servo",
+      "id": "servo",
+      "top": 350,
+      "left": -180,
+      "attrs": {}
+    },
+
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 300,
+      "left": -400,
+      "attrs": {}
+    },
+
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": 450,
+      "left": 50,
+      "attrs": {
+        "color": "green"
+      }
+    },
+
+    {
+      "type": "wokwi-led",
+      "id": "ledYellow",
+      "top": 450,
+      "left": 150,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": 450,
+      "left": 250,
+      "attrs": {
+        "color": "red"
+      }
+    },
+
+    {
+      "type": "wokwi-a4988",
+      "id": "driver",
+      "top": 350,
+      "left": 520,
+      "attrs": {}
+    },
+
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "fanMotor",
+      "top": 150,
+      "left": 700,
+      "attrs": {
+        "display": "angle",
+        "arrow": "orange",
+        "size": "17"
+      }
+    }
+  ],
+
+  "connections": [
+
+    ["temp:VCC", "esp:3V3", "red", []],
+    ["temp:GND", "esp:GND.1", "black", []],
+    ["temp:DQ", "esp:D4", "green", []],
+
+    ["gas:VCC", "esp:3V3", "red", []],
+    ["gas:GND", "esp:GND.2", "black", []],
+    ["gas:AOUT", "esp:D35", "blue", []],
+
+    ["lcd:VCC", "esp:VIN", "red", []],
+    ["lcd:GND", "esp:GND.1", "black", []],
+    ["lcd:SDA", "esp:D21", "green", []],
+    ["lcd:SCL", "esp:D22", "green", []],
+
+    ["servo:PWM", "esp:D13", "orange", []],
+    ["servo:V+", "esp:VIN", "red", []],
+    ["servo:GND", "esp:GND.2", "black", []],
+
+    ["buzzer:1", "esp:D27", "blue", []],
+    ["buzzer:2", "esp:GND.1", "black", []],
+
+    ["ledGreen:A", "esp:D25", "green", []],
+    ["ledGreen:C", "esp:GND.1", "black", []],
+
+    ["ledYellow:A", "esp:D26", "yellow", []],
+    ["ledYellow:C", "esp:GND.1", "black", []],
+
+    ["ledRed:A", "esp:D14", "red", []],
+    ["ledRed:C", "esp:GND.1", "black", []],
+
+    ["esp:D18", "driver:STEP", "blue", []],
+    ["esp:D19", "driver:DIR", "blue", []],
+    ["esp:D5", "driver:ENABLE", "blue", []],
+
+    ["esp:3V3", "driver:VDD", "red", []],
+    ["esp:GND.2", "driver:GND", "black", []],
+
+    ["esp:3V3", "driver:SLEEP", "red", []],
+    ["driver:SLEEP", "driver:RESET", "red", []],
+
+    ["esp:GND.2", "driver:MS1", "black", []],
+    ["esp:GND.2", "driver:MS2", "black", []],
+    ["esp:GND.2", "driver:MS3", "black", []],
+
+    ["driver:1B", "fanMotor:B-", "green", []],
+    ["driver:1A", "fanMotor:B+", "green", []],
+    ["driver:2A", "fanMotor:A+", "green", []],
+    ["driver:2B", "fanMotor:A-", "green", []]
+  ],
+
+  "serialMonitor": {
+    "display": "terminal",
+    "newline": "lf",
+    "convertEol": true,
+    "collapse": false
+  }
+}
